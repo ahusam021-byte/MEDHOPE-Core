@@ -1,0 +1,19 @@
+{
+  "name": "synthetic-assistance-example",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.24.0 <25"
+  },
+  "scripts": {
+    "demo": "node demo.mjs",
+    "test": "node --test --test-isolation=none tests/reference.test.mjs"
+  },
+  "description": "Synthetic educational assistance workflow with Node.js and SQLite",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahusam021-byte/MEDHOPE-Core.git"
+  }
+}

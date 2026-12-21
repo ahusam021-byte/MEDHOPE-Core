@@ -1,0 +1,11 @@
+# Security reporting
+
+The sole security contact for v0.1.0 is [@ahusam021-byte](https://github.com/ahusam021-byte). A profile link identifies the contact and is not a confidential inbox.
+
+Invited reviewers should use the established private channel through which the maintainer provided access. If GitHub offers **Security → Report a vulnerability** on the repository, use that private form. If neither route is available, request a private contact method without disclosing the issue. Never send vulnerability details in issues, pull requests or public discussions.
+
+Provide only the version, affected rule, impact and minimal synthetic reproduction. Do not include real records, credentials, database files or raw logs. The maintainer will triage privately, reproduce with synthetic fixtures, prepare regression tests and coordinate disclosure. No guaranteed response time is offered.
+
+## Scope
+
+The exercise trusts the caller, database owner and fixture code. Actor IDs cannot authenticate people. A failed revocation may leave an assignment active. Confirm the retry before assuming access ended. Withdrawal preserves history. Never use this example with real applications or expose it as a hosted service.

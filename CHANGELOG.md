@@ -1,0 +1,12 @@
+# Changes
+
+## 0.1.0
+
+Adapted an existing educational case lifecycle and SQLite protections for a standalone synthetic exercise. Added assignment, recusal and revocation scenarios and tests. Excluded identity services, operational tooling and branding.
+
+
+Added actor validation and anonymous denials, aligned fixture assignment with reviewer notice requirements and expanded rollback, stale access, receipt and migration tests. Revocation remains possible after notice removal.
+
+Added a repeatable output check and Linux CI definition.
+
+Adopted Apache-2.0 and single-maintainer governance for this educational example.
