@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0-rc.1 (unreleased)
+
+AI-assisted candidate: reject accessor, proxy, symbol and hidden payload fields; add regression coverage; extend CI to development branches and report coverage; propose community contributions and bilingual documentation. Pending maintainer review and test verification. No production deployment or real data support.
+
 ## 0.1.0
 
 Adapted an existing educational case lifecycle and SQLite protections for a standalone synthetic exercise. Added assignment, recusal and revocation scenarios and tests. Excluded identity services, operational tooling and branding.
