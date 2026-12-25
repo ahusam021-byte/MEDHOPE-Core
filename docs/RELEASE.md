@@ -11,3 +11,7 @@ Not a published release. Before approving:
 - [ ] Approve merge and separately authorize any tag or release.
 
 Linux x64 only until other platforms are verified. No real data, hosted service or financial processing.
+
+## Verified prior candidate evidence
+
+Commit c18c577fbecc4cd0edf70c9feb9bf8588768b498: CI runs 51716437256 and 51716459774 succeeded; app coverage was 100% lines, 99.19% branches, 100% functions. These results apply to that commit only. Recheck CI after workflow changes. Scorecard upstream supports only the default branch; no score is claimed before an actual run. Public Scorecard API publication remains disabled.
