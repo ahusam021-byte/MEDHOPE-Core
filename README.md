@@ -1,4 +1,8 @@
-# Educational assistance workflow
+# MEDHOPE-Core — Educational assistance workflow
+
+[العربية](README.ar.md) · [Architecture](docs/ARCHITECTURE.md) · [Release candidate checklist](docs/RELEASE.md)
+
+**Development candidate 0.2.0-rc.1:** AI-assisted changes pending maintainer review and CI verification.
 
 What happens when a learner submits twice, an assigned reviewer discovers a conflict, or a withdrawal fails halfway through? This small Node.js and SQLite example lets you trace those decisions from a request to the database and verify them with regression tests.
 
@@ -56,6 +60,10 @@ Linux x64 is the supported target. Windows and macOS are untested. See [installa
 
 ## License and maintenance
 
-Version 0.1.0 is licensed under [Apache-2.0](LICENSE). See the [third-party inventory](docs/THIRD-PARTY.md). The license covers the materials distributed in this repository. It grants no rights to separate systems, data or trademarks.
+The project is licensed under [Apache-2.0](LICENSE). See the [third-party inventory](docs/THIRD-PARTY.md). The license covers the materials distributed in this repository. It grants no rights to separate systems, data or trademarks.
 
-[@ahusam021-byte](https://github.com/ahusam021-byte) is the sole maintainer, security contact and release owner. No independent human approval was obtained for this synthetic educational release.
+[@ahusam021-byte](https://github.com/ahusam021-byte) is the sole maintainer, security contact and release owner. No independent human approval was obtained for v0.1.0. The development candidate is not an approved release.
+
+## Coverage and contributions
+
+Run `npm run coverage` on the documented Linux runtime. See [CI](https://github.com/ahusam021-byte/MEDHOPE-Core/actions) for actual results. No coverage percentage or adoption metric is claimed before verification. See [contribution policy](CONTRIBUTING.md) and [AI provenance](docs/AI-PROVENANCE.md).
