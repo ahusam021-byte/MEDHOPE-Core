@@ -25,3 +25,5 @@ node demo.mjs | diff -u docs/demo-output.txt -
 An empty diff and exit zero indicate a match. The workflow needs read-only repository contents and no supplied secrets. Review runtime security patches before enabling it. The workflow definition alone provides no evidence of hosted runs.
 
 Run `npm run coverage` for the candidate. CI publishes coverage text in the job summary. No minimum coverage threshold is imposed until a measured baseline is reviewed.
+
+Phase II adds a deterministic 256-mutation malformed-input test to the existing suite. Expected total: 31 tests, pending CI. This is bounded fuzz-style regression, not continuous coverage-guided fuzzing. CodeQL runs separately.

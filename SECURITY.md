@@ -13,3 +13,7 @@ The exercise trusts the caller, database owner and fixture code. Actor IDs canno
 ## Audit limitations
 
 Coverage is not proof of security. Scorecard assesses repository practices, not application exploitability. The development candidate requires maintainer review; the private reporting route must be confirmed before opening community contributions. Do not use personal access tokens for CI unless separately justified and reviewed.
+
+## Private reporting for the candidate
+
+Use [private vulnerability reporting](https://github.com/ahusam021-byte/MEDHOPE-Core/security/advisories/new) only if enabled and accessible. Otherwise request a confidential channel without technical details. The owner must confirm availability before inviting external reports. Acknowledge, triage, fix and coordinate disclosure privately; no guaranteed SLA. See [owner settings checklist](docs/REPOSITORY-SECURITY.md).

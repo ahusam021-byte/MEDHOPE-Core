@@ -342,3 +342,30 @@ test('payload accessors, proxies and hidden fields are rejected without executio
   assert.equal(db.isTransaction,false)
   assert.equal(write(db,learner,'draft',input),'saved')
 })
+
+
+test('seeded malformed payload mutations preserve case and receipt invariants',t=>{
+  const {db,learner,input}=setup(t)
+  let seed=0x4d454448
+  const next=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed}
+  const keys=Object.keys(input)
+  for(let i=0;i<256;i++){
+    const key=keys[next()%keys.length]
+    const payload={...input}
+    switch(i%6){
+      case 0: delete payload[key]; break
+      case 1: payload[key]=next(); break
+      case 2: payload[key]='x'.repeat(65+next()%128); break
+      case 3: payload[Symbol('extra')]=true; break
+      case 4: Object.defineProperty(payload,key,{enumerable:false}); break
+      case 5: payload[key]=null; break
+    }
+    denied(()=>write(db,learner,'draft',payload),400)
+    assert.equal(count(db,'cases'),0)
+    assert.equal(count(db,'receipts'),0)
+    assert.equal(db.isTransaction,false)
+  }
+  assert.equal(write(db,learner,'draft',input),'saved')
+  assert.equal(count(db,'cases'),1)
+  assert.equal(count(db,'receipts'),1)
+})
