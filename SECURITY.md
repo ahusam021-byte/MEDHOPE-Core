@@ -9,3 +9,7 @@ Provide only the version, affected rule, impact and minimal synthetic reproducti
 ## Scope
 
 The exercise trusts the caller, database owner and fixture code. Actor IDs cannot authenticate people. A failed revocation may leave an assignment active. Confirm the retry before assuming access ended. Withdrawal preserves history. Never use this example with real applications or expose it as a hosted service.
+
+## Audit limitations
+
+Coverage is not proof of security. Scorecard assesses repository practices, not application exploitability. The development candidate requires maintainer review; the private reporting route must be confirmed before opening community contributions. Do not use personal access tokens for CI unless separately justified and reviewed.
