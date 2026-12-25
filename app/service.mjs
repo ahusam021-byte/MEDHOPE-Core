@@ -1,3 +1,4 @@
+import {types} from 'node:util'
 import {request,requireRole} from './policy.mjs'
 import {all,one,run,event,check,uid,now,sha} from './store.mjs'
 import {academic,aid,options,campuses,NOTICE} from './catalog.mjs'
@@ -84,10 +85,13 @@ const schemas=new Map([
 export function write(db,actor,action,input){
   return request(db,actor,principal=>{
     const keys=schemas.get(action)
-    check(keys && input && Object.getPrototypeOf(input)===Object.prototype,'bad',400)
-    const data={...input}
-    check(Object.keys(data).length===keys.length &&
-      keys.every(k=>Object.hasOwn(data,k)&&typeof data[k]==='string'&&data[k].length<=64),'bad',400)
+    check(keys && input && typeof input==='object' && !types.isProxy(input) && Object.getPrototypeOf(input)===Object.prototype,'bad',400)
+    const descriptors=Object.getOwnPropertyDescriptors(input)
+    check(Reflect.ownKeys(descriptors).length===keys.length && keys.every(k=>{
+      const d=descriptors[k]
+      return d && d.enumerable && Object.hasOwn(d,'value') && typeof d.value==='string' && d.value.length<=64
+    }),'bad',400)
+    const data=Object.fromEntries(keys.map(k=>[k,descriptors[k].value]))
     return change(db,principal,action,data)
   })
 }

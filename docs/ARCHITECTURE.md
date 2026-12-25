@@ -25,3 +25,17 @@ The service and fixture scope helpers call the policy module before starting a t
 A fixture assignment requires an active non-founder reviewer with the current notice, exactly as review does. The notice check concerns the reviewer receiving access. It does not replace the submission's historical learner notice. Removing the reviewer notice blocks new assignments, reads and self-recusal. It does not delete prior assignments. Restoration of the current notice can restore visibility if the grant is otherwise valid. Use explicit revocation for lasting removal. Revocation never requires the target's notice. A failed revocation must be retried and confirmed before assuming that access ended.
 
 Only the service and the fixture harness are entry points. Internal SQL, policy helpers and caller-controlled JavaScript remain inside the trusted process boundary.
+
+## Logical flow
+
+```mermaid
+flowchart TD
+  A[Synthetic demo or tests] --> B[Service entry points]
+  B --> C[Policy and identity shape]
+  B --> D[Preset catalog]
+  B --> E[Transactional store]
+  C --> E
+  E --> F[(SQLite synthetic records)]
+```
+
+The caller and database owner remain trusted. The diagram is not a deployment architecture.

@@ -323,3 +323,22 @@ test('reopening unsupported schema fails and leaves database intact',()=>{
     }finally{checkDb.close()}
   }finally{rmSync(dir,{recursive:true,force:true})}
 })
+
+
+test('payload accessors, proxies and hidden fields are rejected without execution',t=>{
+  const {db,learner,input}=setup(t)
+  let calls=0
+  const getter={...input,get scope(){calls++;return input.scope}}
+  const proxy=new Proxy(input,{getPrototypeOf(){calls++;return Object.prototype}})
+  const revoked=Proxy.revocable(input,{})
+  revoked.revoke()
+  const hidden=Object.defineProperty({...input},'extra',{value:'hidden'})
+  const symbol={...input,[Symbol('extra')]:'hidden'}
+  for(const payload of [getter,proxy,revoked.proxy,hidden,symbol])
+    denied(()=>write(db,learner,'draft',payload),400)
+  assert.equal(calls,0)
+  assert.equal(count(db,'cases'),0)
+  assert.equal(count(db,'receipts'),0)
+  assert.equal(db.isTransaction,false)
+  assert.equal(write(db,learner,'draft',input),'saved')
+})
