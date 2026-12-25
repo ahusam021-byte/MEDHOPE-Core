@@ -2,7 +2,8 @@ name: Synthetic workflow checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'development/**']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -18,7 +19,14 @@ jobs:
           node-version: '24.24.0'
           package-manager-cache: false
       - name: Check the demonstration
-        run: node demo.mjs | diff -u docs/demo-output.txt -
+        run: |
+          set -o pipefail
+          node demo.mjs | diff -u docs/demo-output.txt -
         shell: bash
       - name: Run regression tests
-        run: node --test --test-isolation=none tests/reference.test.mjs
+        run: npm test
+      - name: Measure coverage
+        run: |
+          set -o pipefail
+          npm run coverage | tee coverage.txt
+          cat coverage.txt >> "$GITHUB_STEP_SUMMARY"
