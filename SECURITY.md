@@ -21,3 +21,7 @@ Use [private vulnerability reporting](https://github.com/ahusam021-byte/MEDHOPE-
 ## Triage and evidence
 
 For each actual report, maintain a confidential record of received date, acknowledgement, severity rationale, affected revision, confirmed findings, fix and verification date, and disclosure/release status. Keep sensitive details and credentials out of public logs. Review actual GitHub CodeQL, Dependabot and secret-scanning alerts as well as regression/property-test failures; successful workflow execution is not an alert inventory. If a potentially valid credential is found, revoke or rotate it first, privately assess exposure, and coordinate history remediation with the owner rather than suppressing the finding. See the [maintenance evidence and learning checklist](docs/SECURITY-REVIEW.md). This is a process proposal, not a claim about past reports, a guaranteed response time, or an authorization to release.
+
+## Verified public reporting route
+
+On 2026-12-28 the public [Security overview](https://github.com/ahusam021-byte/MEDHOPE-Core/security) displayed the Report a vulnerability link and no published security advisories. The link leads to the documented private submission form; GitHub authentication may be required. No test report was submitted and private reports, private alert counts and response times were not accessible. Continue to review those separately.
