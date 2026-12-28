@@ -6,7 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '17 5 * * 2'
+    - cron: '17 5 * * *'
 permissions: {}
 jobs:
   analyze:

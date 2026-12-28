@@ -11,3 +11,5 @@ Keep proposed changes focused. Include a regression test for the affected rule, 
 Start with a public issue describing a synthetic educational use case. Fork, create a branch, run `npm ci --ignore-scripts`, `npm run lint`, `npm test` and `npm run coverage`, then submit a pull request. Add regression tests for behavior changes and security fixes, and reproduce reported failures with synthetic inputs only. Include reproduction steps, test output and AI assistance disclosure. Never submit private records or security details. Maintainer approval is required before merge; no independent review is implied. See [Arabic guide](README.ar.md).
 
 Prefer explicit input types and allowlists, parameterized SQL, narrowly scoped transactions, and tests for negative cases. Never weaken a test or suppress a linter warning just to obtain a passing result. The maintainer must confirm any genuine exception, with a documented reason.
+
+English and Arabic contributions are welcome, including bug reports, improvement requests and code review comments. Use the documented private reporting route for vulnerabilities; do not put sensitive details in public issues.

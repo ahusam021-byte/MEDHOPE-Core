@@ -100,5 +100,13 @@
   "dynamic_analysis_unsafe_status": "N/A",
   "dynamic_analysis_unsafe_justification": "Project authors JavaScript, not native memory-unsafe code: https://github.com/ahusam021-byte/MEDHOPE-Core/blob/main/package.json",
   "dynamic_analysis_enable_assertions_status": "Met",
-  "dynamic_analysis_enable_assertions_justification": "Security property tests execute explicit assertions: https://github.com/ahusam021-byte/MEDHOPE-Core/blob/main/tests/security.property.test.js"
+  "dynamic_analysis_enable_assertions_justification": "Security property tests execute explicit assertions: https://github.com/ahusam021-byte/MEDHOPE-Core/blob/main/tests/security.property.test.js",
+  "english_status": "Met",
+  "english_justification": "English documentation, issue templates and contribution policy explicitly accept English-language reports and code comments: https://github.com/ahusam021-byte/MEDHOPE-Core/blob/main/README.md https://github.com/ahusam021-byte/MEDHOPE-Core/blob/main/CONTRIBUTING.md https://github.com/ahusam021-byte/MEDHOPE-Core/blob/main/.github/ISSUE_TEMPLATE/bug_report.md",
+  "maintained_status": "Met",
+  "maintained_justification": "Active repository maintenance supported by merged changes, current maintainer governance and passing CI on main: https://github.com/ahusam021-byte/MEDHOPE-Core/pull/11 https://github.com/ahusam021-byte/MEDHOPE-Core/blob/main/GOVERNANCE.md https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52299617161",
+  "warnings_strict_status": "Met",
+  "warnings_strict_justification": "The JavaScript lint script is configured with --max-warnings 0 and required Linux CI executes it: https://github.com/ahusam021-byte/MEDHOPE-Core/blob/main/package.json https://github.com/ahusam021-byte/MEDHOPE-Core/blob/main/.github/workflows/ci.yml https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52299617161",
+  "static_analysis_often_status": "Met",
+  "static_analysis_often_justification": "CodeQL workflow is configured to run daily on the default branch as well as qualifying pushes and pull requests. Daily scheduled execution must be monitored: https://github.com/ahusam021-byte/MEDHOPE-Core/blob/main/.github/workflows/codeql.yml"
 }
