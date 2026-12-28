@@ -1,0 +1,57 @@
+name: OpenSSF Criticality Score
+on:
+  push:
+    branches: [main, 'development/phase4-release-evidence']
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+jobs:
+  criticality-report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download the pinned upstream CLI and verify its checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+            https://github.com/ossf/criticality_score/releases/download/v2.0.4/criticality_score_2.0.4_linux_amd64.tar.gz \
+            --output "$RUNNER_TEMP/criticality.tar.gz"
+          echo "37adf74be2fdb39cf9da7a419dd53e649dfa7e6b41142bc632a688c18716fdb6  $RUNNER_TEMP/criticality.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/criticality.tar.gz" -C "$RUNNER_TEMP" criticality_score
+      - name: Collect repository signals and report the default score
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/criticality_score" -version
+          "$RUNNER_TEMP/criticality_score" -depsdev-disable -format text "https://github.com/$GITHUB_REPOSITORY" > "$RUNNER_TEMP/criticality.txt"
+          grep -E '^default_score: (0(\.[0-9]+)?|1(\.0+)?)$' "$RUNNER_TEMP/criticality.txt"
+          {
+            echo 'OpenSSF Criticality Score v2.0.4, default scoring configuration (0–1)'
+            echo 'Repository-wide GitHub signals; deps.dev source disabled (no Google Cloud credentials).'
+            echo 'This is not OpenSSF Scorecard, independent certification or proof of program eligibility.'
+            echo 'A failed collection does not establish a zero score.'
+            echo 'When releases are absent, upstream may extrapolate from Git tags; this is not a literal release count.'
+            echo '~~~text'
+            cat "$RUNNER_TEMP/criticality.txt"
+            echo '~~~'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Report actual GitHub releases and tags separately
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/actual-releases.json"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/tags?per_page=100" > "$RUNNER_TEMP/actual-tags.json"
+          {
+            printf 'GitHub published releases (all time, excluding drafts): '
+            jq -s '[.[][] | select(.draft == false)] | length' "$RUNNER_TEMP/actual-releases.json"
+            printf 'Git tags (all time): '
+            jq -s '[.[][]] | length' "$RUNNER_TEMP/actual-tags.json"
+            echo 'Do not equate the upstream legacy.recent_release_count signal with the actual number of published releases.'
+          } | tee -a "$GITHUB_STEP_SUMMARY"

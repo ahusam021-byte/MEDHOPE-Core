@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import {open,one,all} from '../app/store.mjs'
 import {write,own,assigned,recuse} from '../app/service.mjs'
 import {options} from '../app/catalog.mjs'
@@ -16,12 +16,12 @@ function setup(t){
   return {db,...actors,input:form(db,actors.learner)}
 }
 
-test('property fuzzing rejects malformed draft values without persistent writes',t=>{
+test('property fuzzing rejects malformed draft values without persistent writes',async t=>{
   const {db,learner,input}=setup(t)
   const bad=fc.oneof(fc.integer(),fc.boolean(),fc.constant(null),fc.constant(undefined),
     fc.array(fc.string(),{maxLength:8}),fc.record({unexpected:fc.string()}),
     fc.string({minLength:65,maxLength:160}))
-  fc.assert(fc.property(fc.constantFrom(...Object.keys(input)),bad,(key,value)=>{
+  await fc.assert(fc.property(fc.constantFrom(...Object.keys(input)),bad,(key,value)=>{
     denied(()=>write(db,learner,'draft',{...input,[key]:value}),400)
     assert.equal(count(db,'cases'),0)
     assert.equal(count(db,'receipts'),0)
@@ -31,9 +31,9 @@ test('property fuzzing rejects malformed draft values without persistent writes'
   assert.equal(write(db,learner,'draft',input),'saved')
 })
 
-test('property fuzzing rejects extra fields and missing required fields',t=>{
+test('property fuzzing rejects extra fields and missing required fields',async t=>{
   const {db,learner,input}=setup(t)
-  fc.assert(fc.property(fc.constantFrom(...Object.keys(input)),fc.string({maxLength:64}),(key,value)=>{
+  await fc.assert(fc.property(fc.constantFrom(...Object.keys(input)),fc.string({maxLength:64}),(key,value)=>{
     const missing={...input}
     delete missing[key]
     denied(()=>write(db,learner,'submit',missing),400)
@@ -46,9 +46,9 @@ test('property fuzzing rejects extra fields and missing required fields',t=>{
   assert.equal(write(db,learner,'submit',input),'submitted')
 })
 
-test('property fuzzing rejects noncanonical operation and actor identifiers',t=>{
+test('property fuzzing rejects noncanonical operation and actor identifiers',async t=>{
   const {db,learner,input}=setup(t)
-  fc.assert(fc.property(fc.string({minLength:1,maxLength:28}),suffix=>{
+  await fc.assert(fc.property(fc.string({minLength:1,maxLength:28}),suffix=>{
     denied(()=>write(db,learner,'draft',{...input,op:input.op+suffix}),400)
     denied(()=>own(db,{id:learner.id+suffix}),403)
     assert.equal(count(db,'cases'),0)
@@ -59,12 +59,12 @@ test('property fuzzing rejects noncanonical operation and actor identifiers',t=>
   assert.equal(write(db,learner,'draft',input),'saved')
 })
 
-test('property fuzzing preserves assignments on stale or unauthorized recusal',t=>{
+test('property fuzzing preserves assignments on stale or unauthorized recusal',async t=>{
   const {db,learner,reader,alternate,input}=setup(t)
   write(db,learner,'submit',input)
   const {id,version}=own(db,learner).application
   assignFixture(db,reader,id)
-  fc.assert(fc.property(fc.integer({min:version+1,max:1000000}),revision=>{
+  await fc.assert(fc.property(fc.integer({min:version+1,max:1000000}),revision=>{
     denied(()=>recuse(db,reader,id,revision),404)
     denied(()=>recuse(db,alternate,id,version),404)
     denied(()=>assigned(db,alternate,id),404)
@@ -82,8 +82,8 @@ test('property fuzzing preserves assignments on stale or unauthorized recusal',t
   assert.equal(count(db,'conflicts'),1)
 })
 
-test('property fuzzing preserves a single immutable receipt and snapshot on valid retries',()=>{
-  fc.assert(fc.property(
+test('property fuzzing preserves a single immutable receipt and snapshot on valid retries',async ()=>{
+  await fc.assert(fc.property(
     fc.constantFrom(...Object.keys(options.term)),
     fc.constantFrom(...Object.keys(options.reason)),
     fc.constantFrom(...Object.keys(options.scope)),

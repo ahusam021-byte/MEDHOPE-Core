@@ -34,3 +34,6 @@ jobs:
           set -o pipefail
           npm run coverage | tee coverage.txt
           cat coverage.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Rebuild and retest the unpublished source archive
+        run: bash scripts/verify-release-candidate.sh
+        shell: bash

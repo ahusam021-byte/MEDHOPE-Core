@@ -17,3 +17,14 @@ Linux x64 only until other platforms are verified. No real data, hosted service 
 ## Verified prior candidate evidence
 
 Commit c18c577fbecc4cd0edf70c9feb9bf8588768b498: CI runs 51716437256 and 51716459774 succeeded; app coverage was 100% lines, 99.19% branches, 100% functions. These results apply to that commit only. Recheck CI after workflow changes. Scorecard upstream supports only the default branch; no score is claimed before an actual run. Public Scorecard API publication remains disabled.
+
+
+## Reproducible source archive check
+
+From a Git checkout of the exact candidate commit on Linux:
+
+```sh
+bash scripts/verify-release-candidate.sh
+```
+
+This script archives the committed Git tree twice with `git archive` and `gzip -n`, compares the bytes, prints the SHA-256 digest and re-tests the extracted tree (demo plus the complete coverage-gated suite after locked dependency installation). CI runs it inside the existing Linux check. Temporary archives and their extracted contents are deleted on exit; no release, tag, registry upload or artifact publication occurs. Uncommitted work is deliberately excluded. Reproducibility here means the same source commit, Git and gzip toolchain; it does not establish bit-identical npm or runtime binaries across platforms. Record the final main commit's digest separately before any owner-authorized distribution.
