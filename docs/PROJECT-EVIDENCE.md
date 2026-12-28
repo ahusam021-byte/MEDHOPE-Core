@@ -16,10 +16,11 @@ npm run coverage
 ```
 
 ## Verifiable baseline (28 December 2026)
-- [Phase II merged PR](https://github.com/ahusam021-byte/MEDHOPE-Core/pull/4)
-- [GitHub CI](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52246133971): 33/33 tests, 100% lines/functions and 99.21% branches in app modules, no known vulnerabilities reported by npm audit.
-- [CodeQL](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52246133889): successful analysis.
-- [OpenSSF Scorecard](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52246134032): 6.6/10 on main at commit e252148d298055854718e50bd21309b799697d88. The pending Phase III work has not been included in that official remote score.
-- [AI provenance](AI-PROVENANCE.md) and [Best Practices evidence worksheet](BEST-PRACTICES.md).
+- [Phase III merged PR #8](https://github.com/ahusam021-byte/MEDHOPE-Core/pull/8), main commit `d968d9e91988d7afe68372ef2f8e1c1a1a6f0e84`.
+- [GitHub CI](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52251095014): 36/36 tests, 100% app line, branch and function coverage; no known vulnerabilities reported by npm audit.
+- [CodeQL security-extended](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52251094950): successful analysis, not proof of absence of vulnerabilities.
+- [OpenSSF Scorecard](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52251095025): 7.2/10 (attempt 2), up from 6.6/10. Fuzzing 10/10; score is separate from Criticality Score.
+- [AI provenance](AI-PROVENANCE.md), [Best Practices evidence worksheet](BEST-PRACTICES.md), and [Claude for Open Source eligibility worksheet](CLAUDE-OSS-APPLICATION.md).
+- Phase IV proposes locked fast-check 5.0.1, awaited assertions, a deterministic source archive re-test and a separate Criticality Score workflow. Verify the exact new commit's CI and actual measurement independently.
 
 The project owner directs the work. ChatGPT generated and submitted documented development changes and helped review automated evidence; no independent human contributor/reviewer or real adoption is asserted. The owner must verify the final results and describe their individual contribution accurately. No official release, security certification, third-party program eligibility or acceptance is claimed. Review the actual submission program's current requirements before sending any application.

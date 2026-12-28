@@ -34,3 +34,7 @@ Phase II follow-up: fast-check generates 512 malformed value cases and 256 missi
 ## Phase III property suite
 
 The two existing fast-check properties are now in `tests/security.property.test.js` (ES module under package.json's type: module), and run in both `npm test` and `npm run coverage`. Three additional properties exercise malformed operation/actor identifiers, stale or unauthorized recusal and valid replay invariants. Fixed seeds and shrinking permit reproduction; 1,408 generated property cases plus the existing 256 seeded mutations are executed per full test invocation (not necessarily unique cases or coverage-guided fuzzing). Use `npm run fuzz` to reproduce just the five properties. Scorecard v5.7.0 scans .js/.jsx for JavaScript property-testing imports, not .mjs; the test-file move preserves actual executed tests, not a marker. Candidate-local Fuzzing recognition is checked independently of the default-branch numeric report.
+
+## Phase IV fast-check API compatibility
+
+The locked fast-check 5.0.1 migration uses a namespace import and awaits every property assertion; asynchronous failure must fail the Node test rather than escape it. Seeds and configured run counts are unchanged. Generated values and shrinking may differ across library major versions; reproduce using the exact package lock and seed/path reported by that version. CI additionally re-tests a committed source archive.

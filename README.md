@@ -1,8 +1,8 @@
 # MEDHOPE-Core — Educational assistance workflow
 
-[العربية](README.ar.md) · [Architecture](docs/ARCHITECTURE.md) · [Release candidate checklist](docs/RELEASE.md)
+[العربية](README.ar.md) · [Architecture](docs/ARCHITECTURE.md) · [Release candidate checklist](docs/RELEASE.md) · [Verified project evidence](docs/PROJECT-EVIDENCE.md)
 
-**Development candidate 0.2.0-rc.1:** AI-assisted changes pending maintainer review and CI verification.
+**Development candidate 0.2.0-rc.1 (unreleased):** AI-assisted changes; verify the exact commit before distribution.
 
 What happens when a learner submits twice, an assigned reviewer discovers a conflict, or a withdrawal fails halfway through? This small Node.js and SQLite example lets you trace those decisions from a request to the database and verify them with regression tests.
 
@@ -68,4 +68,4 @@ The project is licensed under [Apache-2.0](LICENSE). See the [third-party invent
 
 ## Coverage and contributions
 
-Run `npm run coverage` on the documented Linux runtime. See [CI](https://github.com/ahusam021-byte/MEDHOPE-Core/actions) for actual results. No coverage percentage or adoption metric is claimed before verification. See [contribution policy](CONTRIBUTING.md) and [AI provenance](docs/AI-PROVENANCE.md).
+Run `npm run coverage` on the documented Linux runtime. See [CI](https://github.com/ahusam021-byte/MEDHOPE-Core/actions) for actual results. See [verified historical results](docs/PROJECT-EVIDENCE.md) for commit-specific metrics; no adoption metric or independent certification is claimed. See [contribution policy](CONTRIBUTING.md) and [AI provenance](docs/AI-PROVENANCE.md).
