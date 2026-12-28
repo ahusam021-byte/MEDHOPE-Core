@@ -49,3 +49,9 @@ Explain in your own words why a UUID is not authentication; what prevents a revi
 ## Executed candidate evidence
 
 [PR #13 Linux run 52301348093](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52301348093), head 70aa52894f3d892f37fa55811a0aea22eedc9f38: Gitleaks checksum verified, 46 commits scanned, no leaks detected. This supports a provisional repository proposal for no_leaked_credentials, not an assertion about inaccessible private alerts or other repositories/refs. Maintainer review remains required before saving the answer; later commits require their own scan.
+
+## Public evidence follow-up (2026-12-28)
+
+A fresh public view of the [repository Security overview](https://github.com/ahusam021-byte/MEDHOPE-Core/security) visibly displayed the private report link and explicitly stated there were no published security advisories. Repository API metadata confirmed creation on 2026-12-21, no ordinary public issue entries and no published GitHub Releases. A targeted connected-mail search found no matching messages, but cannot establish the history of other accounts or confidential reporting channels. These observations support three provisional answers for private reporting availability, no known publicly disclosed project vulnerabilities to note in release notes, and the narrower 60-day public vulnerability criterion. No claim is made regarding private reports or any undisclosed vulnerabilities. The proposed CodeQL change provides counts of SARIF result entries, without disabling upload or publishing details; counts are not private alert status or historical remediation evidence. Human knowledge, private report history, issue response history and actual remediation records remain unasserted.
+
+The public OpenSSF page for project 18910 showed 82% saved at the observed time. Repository proposals beyond that figure are not saved answers until the project owner reviews and submits them.
