@@ -11,3 +11,5 @@ The Linux workflow references GitHub's [checkout](https://github.com/actions/che
 Scorecard workflow uses ossf/scorecard-action v2.6.0 and github/codeql-action v4.39.7 by full commit SHA, with the CodeQL pin resolved from the upstream v4.39.7 annotated tag. These are CI-only tools; no bundled code is distributed.
 
 The Criticality Score workflow obtains OpenSSF criticality_score v2.0.4 for Linux x64 from its upstream release and pins the SHA-256 from the upstream checksum file. No CLI binary is committed or distributed here.
+
+Phase V adds development-only ESLint 10.17.0, @eslint/js 10.0.1 and globals 17.15.1, with all transitive dependencies and their integrity hashes in package-lock.json. No runtime packages were added. Installed dependencies are not included in the source archive; consult their individual license files before redistributing separately. OpenSSH ssh-keygen and GNU coreutils, Git and gzip are local/CI prerequisites; the disposable signature test uses no persistent key.

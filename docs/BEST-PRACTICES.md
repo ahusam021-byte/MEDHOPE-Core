@@ -1,5 +1,7 @@
 # OpenSSF Best Practices readiness — maintainer worksheet
 
+See the detailed [passing-level criterion evidence map](BADGE-PASSING-CHECKLIST.md) for the Phase V review.
+
 This is an evidence inventory, not a completed OpenSSF application, independent audit or badge. Review the current [OpenSSF criteria](https://www.bestpractices.dev/en/criteria) and answer each applicable criterion truthfully. The maintainer must decide whether to register a project and confirm claims; do not submit on their behalf without authorization.
 
 | Area | Evidence available in this repository | Remaining verification or owner decision |
@@ -30,3 +32,7 @@ This is an evidence inventory, not a completed OpenSSF application, independent 
 - [ ] Update evidence after real changes, and never claim passing/silver/gold until awarded.
 
 Arabic summary: هذه قائمة أدلة للتحضير وليست شهادة أو تسجيلًا. يراجع المالك المعايير الحالية ويتحقق من الأدلة ويصرّح بالإجابات قبل تقديمها. لا تُختلق مراجعات بشرية أو إصدارات أو نتائج.
+
+## Verified Phase IV main evidence
+
+[PR #9](https://github.com/ahusam021-byte/MEDHOPE-Core/pull/9) was merged after explicit owner approval. Main commit 5704f1a8787d4e252bf2752cb185168b1da8ab22: [CI](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52253014146) 36/36, 100% app lines/functions/branches, zero known npm vulnerabilities; [CodeQL](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52253014116) passed; [Scorecard](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52253014262) 7.2/10, SAST 8/10, Fuzzing 10/10. [Criticality Score](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52253014166) 0.20251/1, default configuration with deps.dev disabled, not badge eligibility. No published release or independent human approval.

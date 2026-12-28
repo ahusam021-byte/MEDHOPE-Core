@@ -10,6 +10,7 @@
 ```sh
 node demo.mjs
 npm ci --ignore-scripts
+npm run lint
 npm test
 npm run fuzz
 npm run coverage
@@ -26,3 +27,5 @@ npm run coverage
 
 ## الأدلة والإصدار المرشح
 راجع [نتائج الفحوص الموثقة بحسب الالتزام](docs/PROJECT-EVIDENCE.md) و[طريقة إعادة اختبار أرشيف المصدر](docs/RELEASE.md). مؤشر OpenSSF Scorecard للأمان مختلف عن Criticality Score لأهمية المشروع؛ لا يدّعي المشروع شهادة أو قبولاً في أي برنامج.
+
+راجع [واجهة الدوال المحلية](docs/API.md) لفهم المدخلات والمخرجات والأخطاء. يجري فحص جودة JavaScript دون تحذيرات، وتُختبر آلية التوقيع بمفتاح اصطناعي مؤقت؛ لا يُعد ذلك توقيعًا من المالك أو إصدارًا منشورًا.

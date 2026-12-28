@@ -9,7 +9,7 @@ permissions:
 jobs:
   linux:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,8 +25,10 @@ jobs:
         shell: bash
       - name: Install locked test dependencies
         run: npm ci --ignore-scripts
-      - name: Audit test dependencies
-        run: npm audit --audit-level=high
+      - name: Audit locked development dependencies
+        run: npm audit --audit-level=moderate
+      - name: Check JavaScript quality
+        run: npm run lint
       - name: Run regression tests
         run: npm test
       - name: Measure coverage
@@ -34,6 +36,6 @@ jobs:
           set -o pipefail
           npm run coverage | tee coverage.txt
           cat coverage.txt >> "$GITHUB_STEP_SUMMARY"
-      - name: Rebuild and retest the unpublished source archive
-        run: bash scripts/verify-release-candidate.sh
+      - name: Rebuild, retest and verify disposable archive signatures
+        run: bash scripts/test-release-signing.sh
         shell: bash

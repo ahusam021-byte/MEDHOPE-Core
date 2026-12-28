@@ -11,7 +11,8 @@
     "demo": "node demo.mjs",
     "test": "node --test --test-isolation=none tests/reference.test.mjs tests/security.property.test.js",
     "coverage": "node --test --test-isolation=none --experimental-test-coverage --test-coverage-include='app/*.mjs' --test-coverage-lines=95 --test-coverage-branches=95 --test-coverage-functions=95 tests/reference.test.mjs tests/security.property.test.js",
-    "fuzz": "node --test --test-isolation=none tests/security.property.test.js"
+    "fuzz": "node --test --test-isolation=none tests/security.property.test.js",
+    "lint": "eslint . --max-warnings 0"
   },
   "description": "Synthetic educational assistance workflow with Node.js and SQLite",
   "repository": {
@@ -19,6 +20,9 @@
     "url": "git+https://github.com/ahusam021-byte/MEDHOPE-Core.git"
   },
   "devDependencies": {
-    "fast-check": "5.0.1"
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "fast-check": "5.0.1",
+    "globals": "17.15.1"
   }
 }
