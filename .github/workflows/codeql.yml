@@ -27,3 +27,34 @@ jobs:
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         with:
           category: /language:javascript-typescript
+          output: ${{ runner.temp }}/medhope-codeql-results
+      - name: Summarize CodeQL result counts
+        shell: bash
+        env:
+          SARIF_DIR: ${{ runner.temp }}/medhope-codeql-results
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          paths = sorted(Path(os.environ['SARIF_DIR']).rglob('*.sarif'))
+          if not paths:
+              raise SystemExit('No CodeQL SARIF files were produced')
+          total = 0
+          runs = 0
+          for path in paths:
+              report = json.loads(path.read_text(encoding='utf-8'))
+              if not isinstance(report.get('runs'), list) or not report['runs']:
+                  raise SystemExit('Invalid or empty SARIF run list')
+              for run in report['runs']:
+                  results = run.get('results', [])
+                  if not isinstance(results, list):
+                      raise SystemExit('Invalid SARIF results list')
+                  total += len(results)
+                  runs += 1
+          summary = (f'CodeQL SARIF: {len(paths)} file(s), {runs} run(s), '
+                     f'{total} result(s). Results are not the private alert inventory; review actual alerts.')
+          print(summary)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
+              output.write(summary + '\n')
+          PY
