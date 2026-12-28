@@ -6,7 +6,7 @@
 
 What happens when a learner submits twice, an assigned reviewer discovers a conflict, or a withdrawal fails halfway through? This small Node.js and SQLite example lets you trace those decisions from a request to the database and verify them with regression tests.
 
-Use it to study versioned forms, assignment-scoped access and transactional audit records. All identities and applications are fictional. The example runs locally without a web server, external accounts or npm dependencies.
+Use it to study versioned forms, assignment-scoped access and transactional audit records. All identities and applications are fictional. The example runs locally without a web server, external accounts or npm runtime dependencies. Tests require locked development packages.
 
 ## Run the example
 
@@ -15,6 +15,7 @@ Use Linux x64 and a security-patched Node.js 24 LTS release from 24.24.0 onward 
 ```sh
 node --version
 node demo.mjs
+npm ci --ignore-scripts
 node --test --test-isolation=none tests/reference.test.mjs
 ```
 

@@ -9,4 +9,4 @@ node -p "process.version + ' / SQLite ' + process.versions.sqlite"
 node demo.mjs
 ```
 
-No npm install or environment file is needed. If SQLite is missing, check the runtime build. If a migration fingerprint fails, isolate the copy and verify the original archive rather than editing the hash. The demo uses memory. The concurrent and schema reopen tests need a writable private temporary directory. No process listens on a port.
+No npm install or environment file is needed for the demo. For tests, run `npm ci --ignore-scripts` first. If SQLite is missing, check the runtime build. If a migration fingerprint fails, isolate the copy and verify the original archive rather than editing the hash. The demo uses memory. The concurrent and schema reopen tests need a writable private temporary directory. No process listens on a port.

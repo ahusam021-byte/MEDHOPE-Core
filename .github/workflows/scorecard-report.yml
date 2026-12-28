@@ -1,0 +1,43 @@
+name: OpenSSF numeric report
+on:
+  push:
+    branches: [main, 'development/**']
+  schedule:
+    - cron: '53 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: read
+  pull-requests: read
+  issues: read
+jobs:
+  numeric-report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify upstream Scorecard CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+            https://github.com/ossf/scorecard/releases/download/v5.7.0/scorecard_5.7.0_linux_amd64.tar.gz \
+            --output "$RUNNER_TEMP/scorecard.tar.gz"
+          echo "3b08ec0a8681806c3e744ec9210742a502c7d66f06f25523b70f7128738235d3  $RUNNER_TEMP/scorecard.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/scorecard.tar.gz" -C "$RUNNER_TEMP" scorecard
+      - name: Report default branch score without external publication
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/scorecard" --repo="github.com/$GITHUB_REPOSITORY" --format=json > "$RUNNER_TEMP/scorecard.json"
+          python3 - "$RUNNER_TEMP/scorecard.json" <<'PYTHON' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          report = json.load(open(sys.argv[1], encoding="utf-8"))
+          print("Default branch / repository assessment (not the triggering development commit)")
+          print("Repository:", report["repo"])
+          print("Scorecard:", report["scorecard"])
+          print("Aggregate score:", report["score"], "/ 10")
+          for check in report["checks"]:
+              print(check["name"], check["score"], "/ 10:", check["reason"])
+          PYTHON

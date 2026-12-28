@@ -1,6 +1,6 @@
 # Third-party inventory
 
-The candidate declares no npm runtime or development packages. Node.js and its built-in SQLite are external prerequisites. No runtime, SQLite binary, fonts, media or third-party source bundle is distributed. Consult the applicable runtime distribution's LICENSE and bundled notices before any repackaging.
+The candidate declares no npm runtime packages. Test-only fast-check 4.8.0 and its transitive pure-rand 8.4.2 (MIT licenses) are locked with integrity hashes. Their upstream license files accompany installed packages; no dependency source is distributed in this repository. Node.js and its built-in SQLite are external prerequisites. No runtime, SQLite binary, fonts, media or third-party source bundle is distributed. Consult the applicable runtime distribution's LICENSE and bundled notices before any repackaging.
 
 The original source, examples, tests and documentation distributed here are covered by the repository license. No trademark permission is implied.
 
