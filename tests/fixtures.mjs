@@ -1,4 +1,4 @@
-import {request,requireRole} from '../app/policy.mjs'
+import {request,requireRole,isUuidV4} from '../app/policy.mjs'
 // Trusted setup for a disposable exercise. No real identities or role administration.
 import {atomic,run,uid,now,event,check,one} from '../app/store.mjs'
 import {NOTICE} from '../app/catalog.mjs'
@@ -30,7 +30,7 @@ export function form(db,actor){
 export function assignFixture(db,reader,ref){
   request(db,reader,actor=>{
     const reviewer=requireRole(db,actor,'reviewer')
-    check(typeof ref==='string' && ref.length===36,'bad',400)
+    check(isUuidV4(ref),'bad',400)
     const c=one(db,`SELECT version FROM cases WHERE id=? AND person<>?
       AND state='submitted' AND NOT EXISTS
       (SELECT 1 FROM conflicts WHERE record=? AND reviewer=?)`,ref,reviewer.id,ref,reviewer.id)

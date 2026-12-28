@@ -41,3 +41,24 @@ jobs:
           for check in report["checks"]:
               print(check["name"], check["score"], "/ 10:", check["reason"])
           PYTHON
+      - name: Check out the exact triggering commit for local detection
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify candidate-local Fuzzing recognition
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/scorecard" --local="$GITHUB_WORKSPACE" --checks=Fuzzing --format=json > "$RUNNER_TEMP/scorecard-local.json"
+          python3 - "$RUNNER_TEMP/scorecard-local.json" <<'PYTHON' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys, os
+          report = json.load(open(sys.argv[1], encoding="utf-8"))
+          print("Candidate-local Fuzzing detection for triggering commit:", os.environ["GITHUB_SHA"])
+          print("This is not an official remote repository score.")
+          checks = [check for check in report["checks"] if check["name"] == "Fuzzing"]
+          if len(checks) != 1:
+              raise SystemExit("Expected precisely one Fuzzing result")
+          print("Local Fuzzing:", checks[0]["score"], "/ 10:", checks[0]["reason"])
+          if checks[0]["score"] <= 0:
+              raise SystemExit("Fuzzing integration was not detected")
+          PYTHON
