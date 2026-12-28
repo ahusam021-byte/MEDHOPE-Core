@@ -45,3 +45,7 @@ Explain in your own words why a UUID is not authentication; what prevents a revi
 - افهم المبادئ الأمنية أعلاه بنفسك؛ وجود شرح مولّد بالذكاء الاصطناعي لا يثبت معرفة المطور.
 - لا تنشر سرًا أو سجلًا خاصًا أو بيانات حقيقية. عند اكتشاف مفتاح صالح، ألغِه أو بدّله قبل معالجة التاريخ.
 - لا تنشر إصدارًا أو تدّعِ الحصول على الشارة دون موافقة المالك والأدلة اللازمة.
+
+## Executed candidate evidence
+
+[PR #13 Linux run 52301348093](https://github.com/ahusam021-byte/MEDHOPE-Core/actions/runs/52301348093), head 70aa52894f3d892f37fa55811a0aea22eedc9f38: Gitleaks checksum verified, 46 commits scanned, no leaks detected. This supports a provisional repository proposal for no_leaked_credentials, not an assertion about inaccessible private alerts or other repositories/refs. Maintainer review remains required before saving the answer; later commits require their own scan.
