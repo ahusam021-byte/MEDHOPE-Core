@@ -5,3 +5,5 @@ On 2026-12-28 the GitHub API confirmed active ruleset 30476470 for the default b
 In Settings > Security > Advanced Security (or Code security and analysis), enable private vulnerability reporting and verify the Security tab offers Report a vulnerability. Do not publish test vulnerabilities.
 
 CodeQL is static analysis, not a penetration test. The seeded mutation tests and fast-check properties are bounded fuzz-style tests, not an OSS-Fuzz integration or a guarantee of Scorecard credit.
+
+After PR #9, main 5704f1a8787d4e252bf2752cb185168b1da8ab22 retained the same active ruleset and no bypass actors. Both the GitHub Actions analyze check and the GitHub CodeQL check were observed in the PR history. Confirm the exact check context and app in Settings before requiring it; keep strict linux, no bypass, and a recovery plan. The current Scorecard Branch Protection 4/10 does not justify removing owner control or requiring a nonexistent independent reviewer. No rule setting was changed by Phase V.

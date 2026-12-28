@@ -38,3 +38,7 @@ The two existing fast-check properties are now in `tests/security.property.test.
 ## Phase IV fast-check API compatibility
 
 The locked fast-check 5.0.1 migration uses a namespace import and awaits every property assertion; asynchronous failure must fail the Node test rather than escape it. Seeds and configured run counts are unchanged. Generated values and shrinking may differ across library major versions; reproduce using the exact package lock and seed/path reported by that version. CI additionally re-tests a committed source archive.
+
+## Phase V code quality and signature verification
+
+Run `npm run lint` after installing locked development dependencies. ESLint recommended JavaScript rules use the Node built-in global environment and fail on any error or warning; the configuration covers source, demo, fixtures and tests. No lint exceptions are provided. The Linux workflow gates on this check, audits locked dependencies at moderate severity or higher, and runs `bash scripts/test-release-signing.sh` to re-test the extracted source archive and verify positive and negative OpenSSH signature cases with a disposable key. It does not sign for the maintainer or upload anything. See [release instructions](RELEASE.md).

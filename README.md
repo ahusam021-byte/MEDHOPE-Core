@@ -16,6 +16,7 @@ Use Linux x64 and a security-patched Node.js 24 LTS release from 24.24.0 onward 
 node --version
 node demo.mjs
 npm ci --ignore-scripts
+npm run lint
 npm test
 npm run fuzz
 ```
@@ -44,6 +45,8 @@ node --test --test-isolation=none --test-name-pattern='withdrawal outage' tests/
 ```
 
 ## Explore the code
+
+See the [local function interface reference](docs/API.md) for arguments, return values and error behavior.
 
 - [Service](app/service.mjs) handles case versions, replay receipts, withdrawal and review.
 - [Policy](app/policy.mjs) checks actor shape, current roles and notice revisions.

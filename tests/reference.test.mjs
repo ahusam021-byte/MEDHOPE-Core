@@ -143,7 +143,7 @@ test('immutable evidence, minimized audit and denial event',t=>{
     assert.throws(()=>db.exec('UPDATE '+table+' SET rowid=rowid'))
   }
 })
-test('two SQLite connections submit one revision concurrently',{timeout:15000},async t=>{
+test('two SQLite connections submit one revision concurrently',{timeout:15000},async ()=>{
   const dir=mkdtempSync(join(tmpdir(),'synthetic-case-'))
   const path=join(dir,'test.sqlite')
   const db=open(path)
