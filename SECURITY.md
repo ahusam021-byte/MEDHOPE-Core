@@ -17,3 +17,7 @@ Coverage is not proof of security. Scorecard assesses repository practices, not 
 ## Private reporting for the candidate
 
 Use [private vulnerability reporting](https://github.com/ahusam021-byte/MEDHOPE-Core/security/advisories/new) only if enabled and accessible. Otherwise request a confidential channel without technical details. The owner must confirm availability before inviting external reports. Acknowledge, triage, fix and coordinate disclosure privately; no guaranteed SLA. See [owner settings checklist](docs/REPOSITORY-SECURITY.md).
+
+## Triage and evidence
+
+For each actual report, maintain a confidential record of received date, acknowledgement, severity rationale, affected revision, confirmed findings, fix and verification date, and disclosure/release status. Keep sensitive details and credentials out of public logs. Review actual GitHub CodeQL, Dependabot and secret-scanning alerts as well as regression/property-test failures; successful workflow execution is not an alert inventory. If a potentially valid credential is found, revoke or rotate it first, privately assess exposure, and coordinate history remediation with the owner rather than suppressing the finding. See the [maintenance evidence and learning checklist](docs/SECURITY-REVIEW.md). This is a process proposal, not a claim about past reports, a guaranteed response time, or an authorization to release.
