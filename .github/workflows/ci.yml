@@ -23,6 +23,10 @@ jobs:
           set -o pipefail
           node demo.mjs | diff -u docs/demo-output.txt -
         shell: bash
+      - name: Install locked test dependencies
+        run: npm ci --ignore-scripts
+      - name: Audit test dependencies
+        run: npm audit --audit-level=high
       - name: Run regression tests
         run: npm test
       - name: Measure coverage

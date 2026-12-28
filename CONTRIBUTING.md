@@ -8,4 +8,4 @@ Keep proposed changes focused. Include a regression test for the affected rule, 
 
 ## Proposed community workflow
 
-Start with a public issue describing a synthetic educational use case. Fork, create a branch, run `npm test` and `npm run coverage`, then submit a pull request. Include reproduction steps, test output and AI assistance disclosure. Never submit private records or security details. Maintainer approval is required before merge; no independent review is implied. See [Arabic guide](README.ar.md).
+Start with a public issue describing a synthetic educational use case. Fork, create a branch, run `npm ci --ignore-scripts`, `npm test` and `npm run coverage`, then submit a pull request. Include reproduction steps, test output and AI assistance disclosure. Never submit private records or security details. Maintainer approval is required before merge; no independent review is implied. See [Arabic guide](README.ar.md).

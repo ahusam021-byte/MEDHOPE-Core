@@ -10,11 +10,14 @@
   "scripts": {
     "demo": "node demo.mjs",
     "test": "node --test --test-isolation=none tests/reference.test.mjs",
-    "coverage": "node --test --test-isolation=none --experimental-test-coverage --test-coverage-include='app/*.mjs' tests/reference.test.mjs"
+    "coverage": "node --test --test-isolation=none --experimental-test-coverage --test-coverage-include='app/*.mjs' --test-coverage-lines=95 --test-coverage-branches=95 --test-coverage-functions=95 tests/reference.test.mjs"
   },
   "description": "Synthetic educational assistance workflow with Node.js and SQLite",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ahusam021-byte/MEDHOPE-Core.git"
+  },
+  "devDependencies": {
+    "fast-check": "4.8.0"
   }
 }
