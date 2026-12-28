@@ -36,3 +36,7 @@ Reviewed against the [official passing criteria](https://www.bestpractices.dev/e
 - Approve and sign the exact candidate with an independently controlled key before any separate release decision.
 
 ملخص عربي: هذه خريطة أدلة لمعايير المستوى الأول، وليست شهادة. تُترك المعلومات غير المثبتة للمراجعة، خاصة خبرة المطور البشرية، سجل الاستجابة للتقارير، والمراجعات المستقلة. المالك وحده يراجع الطلب ويسجل المشروع بعد التحقق.
+
+## Follow-up after PR #12
+
+Project 18910 showed 76% in the owner's screenshot after the initial repository proposal import. PR #12 adds four proposals (55/67 total) and changes CodeQL scheduling to daily. This is not confirmation of the live saved percentage. See [remaining evidence and human knowledge checklist](SECURITY-REVIEW.md); do not mark the remaining criteria Met without actual evidence.
