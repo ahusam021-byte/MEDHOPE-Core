@@ -1,5 +1,5 @@
 import {types} from 'node:util'
-import {request,requireRole} from './policy.mjs'
+import {request,requireRole,isUuidV4} from './policy.mjs'
 import {all,one,run,event,check,uid,now,sha} from './store.mjs'
 import {academic,aid,options,campuses,NOTICE} from './catalog.mjs'
 const profile=(db,u)=>one(db,'SELECT * FROM profiles WHERE person=?',u.id)
@@ -26,7 +26,7 @@ function change(db,u,action,data){
   }
   check(p,'profile',409)
   check(['draft','submit','withdraw'].includes(action))
-  check(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(data.op??''),'bad',400)
+  check(isUuidV4(data.op),'bad',400)
   const fingerprint=sha(JSON.stringify([action,...Object.keys(data).filter(k=>k!=='op').sort().map(k=>[k,data[k]])]))
   const prior=one(db,'SELECT * FROM receipts WHERE person=? AND operation=?',u.id,data.op)
   if(prior){
@@ -105,14 +105,14 @@ export function own(db,actor){
 }
 export function assigned(db,actor,ref=null){
   return request(db,actor,principal=>{
-    check(ref===null || (typeof ref==='string' && ref.length===36),'missing',404)
+    check(ref===null || isUuidV4(ref),'missing',404)
     return review(db,principal,ref)
   })
 }
 export function recuse(db,actor,ref,revision){
   return request(db,actor,principal=>{
     const reviewer=requireRole(db,principal,'reviewer')
-    check(typeof ref==='string' && Number.isSafeInteger(revision),'bad',400)
+    check(isUuidV4(ref) && Number.isSafeInteger(revision) && revision>0,'bad',400)
     const match=one(db,`SELECT 1 FROM assignments a JOIN cases c ON c.id=a.record
       WHERE a.reviewer=? AND a.record=? AND a.revision=? AND c.version=a.revision
       AND c.state='submitted'`,reviewer.id,ref,revision)

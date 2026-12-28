@@ -16,7 +16,8 @@ Use Linux x64 and a security-patched Node.js 24 LTS release from 24.24.0 onward 
 node --version
 node demo.mjs
 npm ci --ignore-scripts
-node --test --test-isolation=none tests/reference.test.mjs
+npm test
+npm run fuzz
 ```
 
 The demo starts fresh each time. Expected output
@@ -47,7 +48,7 @@ node --test --test-isolation=none --test-name-pattern='withdrawal outage' tests/
 - [Service](app/service.mjs) handles case versions, replay receipts, withdrawal and review.
 - [Policy](app/policy.mjs) checks actor shape, current roles and notice revisions.
 - [Store](app/store.mjs) applies [SQL migrations](migrations/) and controls transactions.
-- [Tests](tests/reference.test.mjs) exercise concurrent writes, conflicts and rollback. [Fixtures](tests/fixtures.mjs) simulate enrollment and access changes.
+- [Tests](tests/reference.test.mjs) exercise concurrent writes, conflicts and rollback. [Property tests](tests/security.property.test.js) exercise malformed inputs, authorization and replay invariants. [Fixtures](tests/fixtures.mjs) simulate enrollment and access changes.
 
 ## Safe use
 
@@ -57,7 +58,7 @@ Linux x64 is the supported target. Windows and macOS are untested. See [installa
 
 ## Project policies
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Governance](GOVERNANCE.md) · [Conduct](CODE_OF_CONDUCT.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md)
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Governance](GOVERNANCE.md) · [Conduct](CODE_OF_CONDUCT.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Best practices evidence](docs/BEST-PRACTICES.md)
 
 ## License and maintenance
 

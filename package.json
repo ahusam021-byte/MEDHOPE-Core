@@ -9,8 +9,9 @@
   },
   "scripts": {
     "demo": "node demo.mjs",
-    "test": "node --test --test-isolation=none tests/reference.test.mjs",
-    "coverage": "node --test --test-isolation=none --experimental-test-coverage --test-coverage-include='app/*.mjs' --test-coverage-lines=95 --test-coverage-branches=95 --test-coverage-functions=95 tests/reference.test.mjs"
+    "test": "node --test --test-isolation=none tests/reference.test.mjs tests/security.property.test.js",
+    "coverage": "node --test --test-isolation=none --experimental-test-coverage --test-coverage-include='app/*.mjs' --test-coverage-lines=95 --test-coverage-branches=95 --test-coverage-functions=95 tests/reference.test.mjs tests/security.property.test.js",
+    "fuzz": "node --test --test-isolation=none tests/security.property.test.js"
   },
   "description": "Synthetic educational assistance workflow with Node.js and SQLite",
   "repository": {

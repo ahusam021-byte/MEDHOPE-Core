@@ -3,14 +3,14 @@ import {Stop,atomic,check,one,event} from './store.mjs'
 import {NOTICE} from './catalog.mjs'
 
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
+export const isUuidV4=value=>typeof value==='string' && value.length===36 && uuid.test(value)
 function identity(actor){
   check(actor!=null,'login',401)
   check(typeof actor==='object' && !types.isProxy(actor) &&
     Object.getPrototypeOf(actor)===Object.prototype,'identity',403)
   // Do not invoke getters, bind objects or re-read the caller's ID on failure.
   const field=Object.getOwnPropertyDescriptor(actor,'id')
-  check(field && Object.hasOwn(field,'value') && typeof field.value==='string' &&
-    uuid.test(field.value),'identity',403)
+  check(field && Object.hasOwn(field,'value') && isUuidV4(field.value),'identity',403)
   return Object.freeze({id:field.value})
 }
 

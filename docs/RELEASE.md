@@ -5,6 +5,8 @@ Not a published release. Before approving:
 - [ ] Verify the exact Node 24.x runtime and upstream CI action pins.
 - [ ] Run node demo.mjs and compare with docs/demo-output.txt.
 - [ ] Run npm ci --ignore-scripts, npm test and npm run coverage; record actual output and commit SHA.
+- [ ] Run npm run fuzz and confirm candidate-local Fuzzing recognition separately from the remote default-branch score.
+- [ ] Review CodeQL (security-extended) results and confirm required checks before authorizing a release.
 - [ ] Review Scorecard output and configuration; do not confuse Scorecard with Criticality Score.
 - [ ] Approve community policy and private security reporting route.
 - [ ] Review Arabic documentation and license inventory.

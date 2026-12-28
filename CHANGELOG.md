@@ -4,6 +4,8 @@
 
 AI-assisted candidate: reject accessor, proxy, symbol and hidden payload fields; add regression coverage; extend CI to development branches and report coverage; propose community contributions and bilingual documentation. Pending maintainer review and test verification. No production deployment or real data support.
 
+Phase III candidate: canonical UUID validation, dedicated executed property suite, expanded reproducible security properties, current pinned CodeQL actions with extended security queries, candidate-local Fuzzing detection, and best-practices evidence checklist. Pending owner review; no release or badge claim.
+
 ## 0.1.0
 
 Adapted an existing educational case lifecycle and SQLite protections for a standalone synthetic exercise. Added assignment, recusal and revocation scenarios and tests. Excluded identity services, operational tooling and branding.
